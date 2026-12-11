@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mercedes-Benz — The Best or Nothing</title>
+<meta name="description" content="A concept design study for Mercedes-Benz: the range, the craft, and a century of engineering."/>
+<style>
+:root{--ink:#0b0b0c;--ink2:#111214;--paper:#f4f2ee;--dim:#a8a5a0;--line:rgba(244,242,238,.14);--soft:rgba(244,242,238,.07);--silver:#c9c6c0;--ease:cubic-bezier(.22,.61,.36,1);--max:1320px;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--paper);color:var(--ink)}
+svg{display:block}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--silver);z-index:70}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);border-bottom:1px solid transparent;transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s}
+header.solid{background:rgba(11,11,12,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:14px var(--pad);border-bottom-color:var(--soft)}
+.brand{display:flex;align-items:center;gap:14px;letter-spacing:.32em;font-size:11px;text-transform:uppercase}
+.star{width:34px;height:34px;transition:transform 1.4s var(--ease)}
+.brand:hover .star{transform:rotate(120deg)}
+nav{display:flex;gap:clamp(18px,3vw,40px)}
+nav a{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);position:relative;padding:6px 0;transition:color .35s}
+nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--paper);transition:width .45s var(--ease)}
+nav a:hover{color:var(--paper)}nav a:hover:after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);padding:13px 22px;border-radius:999px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s}
+.btn:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.solid:hover{background:transparent;color:var(--paper)}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;align-items:center;justify-content:center}
+.menu span{width:16px;height:1px;background:var(--paper);position:relative;display:block}
+.menu span:before,.menu span:after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--paper)}
+.menu span:before{top:-5px}.menu span:after{top:5px}
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:140px var(--pad) 34px;overflow:hidden}
+.hero-bg{position:absolute;inset:-20% -10% -10%;background:radial-gradient(58% 46% at 76% 22%,rgba(196,204,214,.16),transparent 62%),radial-gradient(44% 40% at 18% 76%,rgba(120,132,148,.14),transparent 64%),linear-gradient(180deg,#141518 0%,#0b0b0c 62%,#08080a 100%)}
+.hero-lines{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(90deg,var(--soft) 1px,transparent 1px);background-size:calc(100%/6) 100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 72%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 72%,transparent)}
+.hero-star{position:absolute;right:-14%;top:8%;width:min(74vw,760px);height:min(74vw,760px);opacity:.09;animation:drift 26s var(--ease) infinite alternate}
+@keyframes drift{from{transform:rotate(-4deg)}to{transform:translate(-28px,26px) rotate(6deg)}}
+.inner{position:relative;z-index:2;max-width:var(--max);width:100%;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin-bottom:clamp(22px,4vh,40px)}
+.eyebrow:before{content:"";width:46px;height:1px;background:var(--line)}
+h1{font-size:clamp(3.1rem,10.2vw,9.6rem);line-height:.88;letter-spacing:-.035em;font-weight:500;max-width:16ch}
+h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--silver)}
+.hero-sub{margin-top:clamp(24px,4vh,38px);max-width:46ch;color:var(--dim);font-size:clamp(.95rem,1.35vw,1.06rem);line-height:1.65}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(26px,4vh,40px)}
+.specs{position:relative;z-index:2;max-width:var(--max);width:100%;margin:clamp(48px,9vh,96px) auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--soft)}
+.specs div{padding:18px 20px 4px;border-left:1px solid var(--soft)}
+.specs div:first-child{border-left:0;padding-left:0}
+.specs b{display:block;font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:500;letter-spacing:-.02em}
+.specs span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.ticker{border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);overflow:hidden;padding:20px 0;background:rgba(255,255,255,.012)}
+.track{display:flex;width:max-content;animation:slide 42s linear infinite}
+.track span{font-size:clamp(1.1rem,2.2vw,1.6rem);letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,238,.34);padding:0 34px;white-space:nowrap}
+.track span:after{content:"·";margin-left:34px;color:rgba(244,242,238,.18)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.wrap{max-width:var(--max);margin:0 auto;padding:clamp(72px,12vh,150px) var(--pad)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(40px,7vh,72px)}
+.tag{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:18px}
+h2{font-size:clamp(1.9rem,4.6vw,3.5rem);line-height:1.02;letter-spacing:-.03em;font-weight:500;max-width:18ch}
+.head p{max-width:38ch;color:var(--dim);font-size:.95rem;line-height:1.7}
+.models{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--soft);border:1px solid var(--soft)}
+.card{background:var(--ink);padding:clamp(26px,3.4vw,44px);position:relative;overflow:hidden;transition:background .55s var(--ease);min-height:340px;display:flex;flex-direction:column}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 0%,rgba(201,198,192,.09),transparent 60%);opacity:0;transition:opacity .6s}
+.card:hover{background:var(--ink2)}.card:hover:before{opacity:1}
+.card .num{font-size:10.5px;letter-spacing:.24em;color:var(--dim)}
+.card h3{font-size:clamp(1.4rem,2.6vw,2.1rem);letter-spacing:-.02em;font-weight:500;margin-top:auto}
+.card p{color:var(--dim);font-size:.9rem;line-height:1.65;max-width:34ch;margin-top:12px}
+.card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;padding-top:20px;border-top:1px solid var(--soft)}
+.card dt{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.card dd{font-size:.95rem}
+.go{position:absolute;right:clamp(26px,3.4vw,44px);bottom:clamp(26px,3.4vw,44px);width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease),background .4s,color .4s}
+.card:hover .go{background:var(--paper);color:var(--ink);transform:translateX(4px)}
+.go svg{width:12px;height:12px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,110px);align-items:center}
+.quote{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.6rem,3.3vw,2.7rem);line-height:1.24;letter-spacing:-.02em}
+.qm{font-size:4rem;line-height:0;color:var(--line);display:block;margin-bottom:14px;font-family:Georgia,serif}
+.craft{border-top:1px solid var(--soft)}
+.craft article{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--soft)}
+.craft .n{font-size:10.5px;letter-spacing:.2em;color:var(--dim);padding-top:5px}
+.craft h4{font-size:1.02rem;font-weight:500;margin-bottom:6px}
+.craft p{color:var(--dim);font-size:.88rem;line-height:1.65;max-width:46ch}
+.band{border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--soft);padding:0}
+.cell{background:var(--ink);padding:clamp(30px,4vw,52px)}
+.cell b{display:block;font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:400;letter-spacing:-.04em;line-height:1;margin-bottom:12px}
+.cell span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.cell p{color:var(--dim);font-size:.85rem;margin-top:16px;line-height:1.6;max-width:28ch}
+.timeline{border-top:1px solid var(--soft)}
+.row{display:grid;grid-template-columns:120px 1fr 1.4fr;gap:clamp(20px,4vw,60px);padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--soft);transition:padding-left .5s var(--ease),background .5s}
+.row:hover{padding-left:12px;background:rgba(255,255,255,.015)}
+.yr{font-size:clamp(1.05rem,2vw,1.35rem);color:var(--silver)}
+.row h4{font-size:1.02rem;font-weight:500;margin-bottom:4px}
+.row p{color:var(--dim);font-size:.88rem;line-height:1.65}
+.cta{position:relative;overflow:hidden;border-top:1px solid var(--soft)}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 20% 10%,rgba(141,154,168,.16),transparent 60%),radial-gradient(50% 60% at 90% 90%,rgba(244,242,238,.05),transparent 60%)}
+.cta .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
+form{display:grid;gap:18px}
+.field{display:grid;gap:8px}
+.field label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 0;color:var(--paper);font-size:1rem;font-family:inherit;border-radius:0;appearance:none;transition:border-color .4s}
+.field textarea{resize:vertical;min-height:70px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--paper)}
+.field select option{background:var(--ink);color:var(--paper)}
+.note{font-size:.78rem;color:var(--dim);line-height:1.6;max-width:42ch}
+.ok{margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:.85rem;display:none}
+.ok.show{display:block;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer{border-top:1px solid var(--soft);padding:clamp(48px,7vw,80px) var(--pad) 32px}
+.foot{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:clamp(30px,5vw,60px)}
+.fb{display:flex;align-items:center;gap:14px;margin-bottom:18px;letter-spacing:.3em;font-size:11px;text-transform:uppercase}
+.foot p{color:var(--dim);font-size:.84rem;line-height:1.7;max-width:32ch}
+.fcol h5{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:16px;font-weight:400}
+.fcol a{display:block;font-size:.86rem;color:rgba(244,242,238,.72);padding:6px 0;transition:color .3s}
+.fcol a:hover{color:var(--paper)}
+.legal{max-width:var(--max);margin:clamp(40px,6vw,64px) auto 0;padding-top:22px;border-top:1px solid var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.72rem;letter-spacing:.08em;color:rgba(244,242,238,.42)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.panel{position:fixed;inset:0;z-index:80;background:rgba(11,11,12,.98);display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);opacity:0;pointer-events:none;transition:opacity .45s}
+.panel.open{opacity:1;pointer-events:auto}
+.panel a{font-size:clamp(1.8rem,7vw,2.6rem);padding:14px 0;border-bottom:1px solid var(--soft)}
+.panel .close{position:absolute;top:24px;right:var(--pad);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:980px){.models{grid-template-columns:1fr}.split,.band .wrap,.cta .wrap{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.specs{grid-template-columns:1fr 1fr;row-gap:22px}.specs div:nth-child(3){border-left:0;padding-left:0}.row{grid-template-columns:80px 1fr;gap:16px}.row p{grid-column:2}nav,.btn.hdr{display:none}.menu{display:flex}}
+@media(max-width:560px){h1{font-size:clamp(2.5rem,13vw,3.6rem)}.card dl{grid-template-columns:1fr 1fr}.legal{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div><div class="progress" id="pg"></div>
+
+<header id="hd">
+  <a class="brand" href="#top">
+    <svg class="star" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2.2"/><path d="M50 8V50l36 21" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 50L14 71" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    Mercedes-Benz
+  </a>
+  <nav><a href="#models">Models</a><a href="#design">Design</a><a href="#heritage">Heritage</a><a href="#book">Ownership</a></nav>
+  <a href="#book" class="btn hdr">Book a viewing</a>
+  <button class="menu" id="mb" aria-label="Menu"><span></span></button>
+</header>
+
+<div class="panel" id="pn">
+  <button class="close" id="cl">Close</button>
+  <a href="#models">Models</a><a href="#design">Design</a><a href="#heritage">Heritage</a><a href="#book">Ownership</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-lines"></div>
+  <svg class="hero-star" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="48" stroke="#f4f2ee" stroke-width="1"/><path d="M50 2V50l42 24" stroke="#f4f2ee" stroke-width="1"/><path d="M50 50L8 74" stroke="#f4f2ee" stroke-width="1"/></svg>
+  <div class="inner">
+    <p class="eyebrow">Stuttgart · Since 1926</p>
+    <h1>The best,<br>or <em>nothing</em>.</h1>
+    <p class="hero-sub">A hundred years of engineering, distilled into a single conviction: that a car should be the most considered object in a person's life. Every line drawn for a reason, every material chosen to age well.</p>
+    <div class="hero-actions">
+      <a href="#models" class="btn solid">Explore the range <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <a href="#book" class="btn">Book a private viewing</a>
+    </div>
+  </div>
+  <div class="specs">
+    <div><b>3.2s</b><span>0–100 km/h · AMG GT</span></div>
+    <div><b>585 kW</b><span>Peak output · EQS</span></div>
+    <div><b>700 km</b><span>Electric range · WLTP</span></div>
+    <div><b>1926</b><span>The star is born</span></div>
+  </div>
+</section>
+
+<div class="ticker"><div class="track">
+  <span>S-Class</span><span>EQS</span><span>G-Class</span><span>AMG GT</span><span>Maybach</span><span>EQE</span><span>GLE</span>
+  <span>S-Class</span><span>EQS</span><span>G-Class</span><span>AMG GT</span><span>Maybach</span><span>EQE</span><span>GLE</span>
+</div></div>
+
+<section id="models"><div class="wrap">
+  <div class="head rv"><div><span class="tag">01 — The Range</span><h2>Four ways to arrive.</h2></div>
+  <p>Petrol, diesel, electric or hand-finished. The philosophy does not change with the powertrain, only the manner in which it is delivered.</p></div>
+  <div class="models rv">
+    <article class="card"><span class="num">01 / Saloon</span><h3>S-Class</h3><p>The reference point. Rear-seat calm, active suspension that reads the road ahead, silence measured in whispers.</p><dl><div><dt>Output</dt><dd>496 hp</dd></div><div><dt>0–100</dt><dd>4.4s</dd></div><div><dt>Engine</dt><dd>4.0 V8</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">02 / Electric</span><h3>EQS</h3><p>A shape dictated by air, not fashion. The quietest cabin in the range and a range that removes the question entirely.</p><dl><div><dt>Output</dt><dd>350 kW</dd></div><div><dt>0–100</dt><dd>5.6s</dd></div><div><dt>Range</dt><dd>700 km</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">03 / Off-road</span><h3>G-Class</h3><p>Unchanged in silhouette since 1979, because nothing about it was wrong. Three locking differentials and no apology.</p><dl><div><dt>Output</dt><dd>577 hp</dd></div><div><dt>0–100</dt><dd>4.5s</dd></div><div><dt>Engine</dt><dd>4.0 V8</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">04 / Performance</span><h3>AMG GT</h3><p>Built by the division that treats restraint as a starting suggestion. Hand-assembled, one engine at a time, signed by the person who built it.</p><dl><div><dt>Output</dt><dd>577 hp</dd></div><div><dt>0–100</dt><dd>3.2s</dd></div><div><dt>Engine</dt><dd>4.0 V8</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+  </div>
+</div></section>
+
+<section id="design"><div class="wrap split">
+  <div class="rv"><span class="qm">“</span><p class="quote">A line that exists only to look good is a line we remove. What remains is the shape of an intention.</p></div>
+  <div class="craft rv">
+    <article><span class="n">01</span><div><h4>Proportion before decoration</h4><p>Wheelbase, overhang, shoulder. Get those right and the car needs very little else. Every model starts as a full-size clay buck, judged by hand before a panel is cut.</p></div></article>
+    <article><span class="n">02</span><div><h4>Materials that age</h4><p>Open-pore wood, brushed aluminium, Nappa leather that creases rather than cracks. Finishes chosen for how they will look in ten years, not on delivery day.</p></div></article>
+    <article><span class="n">03</span><div><h4>Silence as a feature</h4><p>Acoustic glazing, sealed bulkheads, insulation measured to the decibel. What you notice in a Mercedes is what has been taken away.</p></div></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap rv">
+  <div class="cell"><b>1,040 km</b><span>Vision EQXX · one charge</span><p>An efficiency record set on a public road, not a rolling road. Range is an engineering problem, not a battery-size one.</p></div>
+  <div class="cell"><b>40 min</b><span>10–80% · DC fast charge</span><p>Coffee, not a wait. Charging planned around a stop you were going to make anyway.</p></div>
+  <div class="cell"><b>9</b><span>Electric models</span><p>From the EQA to the EQS SUV, plus the electric G. Every body style, one architecture.</p></div>
+</div></section>
+
+<section id="heritage"><div class="wrap">
+  <div class="head rv"><div><span class="tag">02 — Heritage</span><h2>The long patience.</h2></div><p>Most of what makes a Mercedes is older than the person driving it.</p></div>
+  <div class="timeline rv">
+    <div class="row"><span class="yr">1886</span><h4>The first automobile</h4><p>Carl Benz patents the Motorwagen. The horse is, quietly, on notice.</p></div>
+    <div class="row"><span class="yr">1926</span><h4>Daimler and Benz merge</h4><p>Two rival engineers, one company, and the three-pointed star as its signature: land, sea and air.</p></div>
+    <div class="row"><span class="yr">1954</span><h4>The 300 SL</h4><p>Gullwing doors, born of a racing chassis too stiff for anything conventional. Still the most imitated shape in the industry.</p></div>
+    <div class="row"><span class="yr">2019</span><h4>The turn to electric</h4><p>Not a compliance car. A ground-up electric architecture, and the beginning of the quietest chapter.</p></div>
+    <div class="row"><span class="yr">2026</span><h4>A hundred years of the star</h4><p>The same promise, delivered in a different century's technology.</p></div>
+  </div>
+</div></section>
+
+<section class="cta" id="book"><div class="cta-bg"></div><div class="wrap">
+  <div class="rv">
+    <span class="tag">03 — Ownership</span>
+    <h2 style="margin-bottom:22px">Sit in it before you decide.</h2>
+    <p style="color:var(--dim);max-width:40ch;line-height:1.7">A private appointment with a product specialist, at a time that suits you. No queue, no pressure, as long as you need.</p>
+    <div style="display:flex;gap:36px;margin-top:38px;flex-wrap:wrap">
+      <div><b style="font-size:1.6rem;font-weight:400">12</b><div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:4px">Showrooms</div></div>
+      <div><b style="font-size:1.6rem;font-weight:400">7 yr</b><div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:4px">Service record</div></div>
+      <div><b style="font-size:1.6rem;font-weight:400">24/7</b><div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:4px">Roadside</div></div>
+    </div>
+  </div>
+  <form id="f" class="rv" novalidate>
+    <div class="field"><label for="n">Full name</label><input id="n" type="text" placeholder="Your name" required></div>
+    <div class="field"><label for="e">Email</label><input id="e" type="email" placeholder="you@example.com" required></div>
+    <div class="field"><label for="m">Model of interest</label><select id="m"><option>S-Class</option><option>EQS</option><option>G-Class</option><option>AMG GT</option><option>Not sure yet</option></select></div>
+    <div class="field"><label for="x">Anything we should know</label><textarea id="x" rows="3" placeholder="Preferred day, location, questions"></textarea></div>
+    <button type="submit" class="btn solid" style="justify-content:center;padding:16px 22px">Request an appointment</button>
+    <p class="note">By submitting you agree to be contacted about your enquiry. We do not sell personal data.</p>
+    <div class="ok" id="ok">Thank you. A specialist will be in touch within one working day.</div>
+  </form>
+</div></section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <div class="fb"><svg class="star" viewBox="0 0 100 100" fill="none" style="width:28px;height:28px"><circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2.2"/><path d="M50 8V50l36 21" stroke="currentColor" stroke-width="2.2"/><path d="M50 50L14 71" stroke="currentColor" stroke-width="2.2"/></svg>Mercedes-Benz</div>
+      <p>The best or nothing. A design concept study of the marque, its range, and the century of engineering behind it.</p>
+    </div>
+    <div class="fcol"><h5>Range</h5><a href="#models">S-Class</a><a href="#models">EQS</a><a href="#models">G-Class</a><a href="#models">AMG GT</a></div>
+    <div class="fcol"><h5>Company</h5><a href="#heritage">Heritage</a><a href="#design">Design</a><a href="#book">Ownership</a></div>
+    <div class="fcol"><h5>Contact</h5><a href="#book">Book a viewing</a><a href="#book">Find a showroom</a><a href="#book">Support</a></div>
+  </div>
+  <div class="legal">
+    <span>© 2026 Mercedes-Benz. Concept design study. Not affiliated with Mercedes-Benz Group AG.</span>
+    <span>Privacy · Terms · Cookies</span>
+  </div>
+</footer>
+
+<script>
+var hd=document.getElementById('hd'),pg=document.getElementById('pg');
+function onS(){var y=scrollY||0;hd.classList.toggle('solid',y>40);var h=document.documentElement.scrollHeight-innerHeight;pg.style.width=(h>0?y/h*100:0)+'%'}
+addEventListener('scroll',onS,{passive:true});onS();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var pn=document.getElementById('pn'),mb=document.getElementById('mb'),cl=document.getElementById('cl');
+function setM(o){pn.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''}
+mb.onclick=function(){setM(true)};cl.onclick=function(){setM(false)};
+pn.querySelectorAll('a').forEach(function(a){a.onclick=function(){setM(false)}});
+addEventListener('keydown',function(e){if(e.key==='Escape')setM(false)});
+var f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',function(e){e.preventDefault();
+ var n=document.getElementById('n'),em=document.getElementById('e');
+ var good=n.value.trim().length>1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+ if(!good){n.style.borderColor='';em.style.borderColor='';(n.value.trim().length<=1?n:em).style.borderColor='#c96b5a';return}
+ ok.classList.add('show');n.value='';em.value='';document.getElementById('x').value='';
+ f.querySelector('button').textContent='Request sent'});
+</script>
+</body>
+</html>
