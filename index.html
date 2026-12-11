@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Mercedes-Benz — The Best or Nothing</title>
-<meta name="description" content="A concept design study for Mercedes-Benz: the range, the craft, and a century of engineering."/>
+<title>Mercedes-Benz — The Range</title>
+<meta name="description" content="The Mercedes-Benz range: saloons, SUVs, electric and AMG, with indicative pricing."/>
 <style>
 :root{--ink:#0b0b0c;--ink2:#111214;--paper:#f4f2ee;--dim:#a8a5a0;--line:rgba(244,242,238,.14);--soft:rgba(244,242,238,.07);--silver:#c9c6c0;--ease:cubic-bezier(.22,.61,.36,1);--max:1320px;--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -51,7 +51,7 @@ h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--si
 .specs span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .ticker{border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);overflow:hidden;padding:20px 0;background:rgba(255,255,255,.012)}
 .track{display:flex;width:max-content;animation:slide 42s linear infinite}
-.track span{font-size:clamp(1.1rem,2.2vw,1.6rem);letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,238,.34);padding:0 34px;white-space:nowrap}
+.track span{font-size:clamp(1.05rem,2vw,1.5rem);letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,238,.34);padding:0 34px;white-space:nowrap}
 .track span:after{content:"·";margin-left:34px;color:rgba(244,242,238,.18)}
 @keyframes slide{to{transform:translateX(-50%)}}
 .wrap{max-width:var(--max);margin:0 auto;padding:clamp(72px,12vh,150px) var(--pad)}
@@ -59,19 +59,31 @@ h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--si
 .tag{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:18px}
 h2{font-size:clamp(1.9rem,4.6vw,3.5rem);line-height:1.02;letter-spacing:-.03em;font-weight:500;max-width:18ch}
 .head p{max-width:38ch;color:var(--dim);font-size:.95rem;line-height:1.7}
-.models{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--soft);border:1px solid var(--soft)}
-.card{background:var(--ink);padding:clamp(26px,3.4vw,44px);position:relative;overflow:hidden;transition:background .55s var(--ease);min-height:340px;display:flex;flex-direction:column}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--soft);border:1px solid var(--soft)}
+.card{background:var(--ink);padding:clamp(22px,2.4vw,32px);position:relative;overflow:hidden;transition:background .55s var(--ease);min-height:330px;display:flex;flex-direction:column}
 .card:before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 0%,rgba(201,198,192,.09),transparent 60%);opacity:0;transition:opacity .6s}
 .card:hover{background:var(--ink2)}.card:hover:before{opacity:1}
-.card .num{font-size:10.5px;letter-spacing:.24em;color:var(--dim)}
-.card h3{font-size:clamp(1.4rem,2.6vw,2.1rem);letter-spacing:-.02em;font-weight:500;margin-top:auto}
-.card p{color:var(--dim);font-size:.9rem;line-height:1.65;max-width:34ch;margin-top:12px}
-.card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;padding-top:20px;border-top:1px solid var(--soft)}
-.card dt{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
-.card dd{font-size:.95rem}
-.go{position:absolute;right:clamp(26px,3.4vw,44px);bottom:clamp(26px,3.4vw,44px);width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease),background .4s,color .4s}
-.card:hover .go{background:var(--paper);color:var(--ink);transform:translateX(4px)}
-.go svg{width:12px;height:12px}
+.card .num{font-size:9.5px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+.card h3{font-size:clamp(1.15rem,1.7vw,1.45rem);letter-spacing:-.01em;font-weight:500;margin-top:auto}
+.card .type{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.card p{color:var(--dim);font-size:.83rem;line-height:1.6;margin-top:12px}
+.card .price{margin-top:18px;padding-top:14px;border-top:1px solid var(--soft);font-size:.95rem;display:flex;align-items:baseline;gap:8px}
+.card .price span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.card dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.card dt{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.card dd{font-size:.85rem}
+.card .go{position:absolute;top:clamp(22px,2.4vw,32px);right:clamp(22px,2.4vw,32px);width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease),background .4s,color .4s}
+.card:hover .go{background:var(--paper);color:var(--ink);transform:translateX(3px)}
+.card .go svg{width:11px;height:11px}
+.pricenote{font-size:.75rem;color:rgba(244,242,238,.42);margin-top:18px;max-width:72ch;line-height:1.6}
+.tablewrap{margin-top:clamp(48px,8vh,90px);overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--soft);font-size:.88rem;white-space:nowrap}
+th{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:400;border-bottom:1px solid var(--line)}
+tbody tr{transition:background .35s}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+td:last-child,th:last-child{text-align:right}
+td b{font-weight:500}
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,110px);align-items:center}
 .quote{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.6rem,3.3vw,2.7rem);line-height:1.24;letter-spacing:-.02em}
 .qm{font-size:4rem;line-height:0;color:var(--line);display:block;margin-bottom:14px;font-family:Georgia,serif}
@@ -87,11 +99,11 @@ h2{font-size:clamp(1.9rem,4.6vw,3.5rem);line-height:1.02;letter-spacing:-.03em;f
 .cell span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .cell p{color:var(--dim);font-size:.85rem;margin-top:16px;line-height:1.6;max-width:28ch}
 .timeline{border-top:1px solid var(--soft)}
-.row{display:grid;grid-template-columns:120px 1fr 1.4fr;gap:clamp(20px,4vw,60px);padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--soft);transition:padding-left .5s var(--ease),background .5s}
-.row:hover{padding-left:12px;background:rgba(255,255,255,.015)}
+.rowx{display:grid;grid-template-columns:120px 1fr 1.4fr;gap:clamp(20px,4vw,60px);padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--soft);transition:padding-left .5s var(--ease),background .5s}
+.rowx:hover{padding-left:12px;background:rgba(255,255,255,.015)}
 .yr{font-size:clamp(1.05rem,2vw,1.35rem);color:var(--silver)}
-.row h4{font-size:1.02rem;font-weight:500;margin-bottom:4px}
-.row p{color:var(--dim);font-size:.88rem;line-height:1.65}
+.rowx h4{font-size:1.02rem;font-weight:500;margin-bottom:4px}
+.rowx p{color:var(--dim);font-size:.88rem;line-height:1.65}
 .cta{position:relative;overflow:hidden;border-top:1px solid var(--soft)}
 .cta-bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 20% 10%,rgba(141,154,168,.16),transparent 60%),radial-gradient(50% 60% at 90% 90%,rgba(244,242,238,.05),transparent 60%)}
 .cta .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
@@ -120,8 +132,9 @@ footer{border-top:1px solid var(--soft);padding:clamp(48px,7vw,80px) var(--pad) 
 .panel.open{opacity:1;pointer-events:auto}
 .panel a{font-size:clamp(1.8rem,7vw,2.6rem);padding:14px 0;border-bottom:1px solid var(--soft)}
 .panel .close{position:absolute;top:24px;right:var(--pad);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
-@media(max-width:980px){.models{grid-template-columns:1fr}.split,.band .wrap,.cta .wrap{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.specs{grid-template-columns:1fr 1fr;row-gap:22px}.specs div:nth-child(3){border-left:0;padding-left:0}.row{grid-template-columns:80px 1fr;gap:16px}.row p{grid-column:2}nav,.btn.hdr{display:none}.menu{display:flex}}
-@media(max-width:560px){h1{font-size:clamp(2.5rem,13vw,3.6rem)}.card dl{grid-template-columns:1fr 1fr}.legal{flex-direction:column}}
+@media(max-width:1180px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){.split,.band .wrap,.cta .wrap{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.specs{grid-template-columns:1fr 1fr;row-gap:22px}.specs div:nth-child(3){border-left:0;padding-left:0}.rowx{grid-template-columns:80px 1fr;gap:16px}.rowx p{grid-column:2}nav,.btn.hdr{display:none}.menu{display:flex}}
+@media(max-width:560px){h1{font-size:clamp(2.5rem,13vw,3.6rem)}.cards{grid-template-columns:1fr}.legal{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -133,14 +146,14 @@ footer{border-top:1px solid var(--soft);padding:clamp(48px,7vw,80px) var(--pad) 
     <svg class="star" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2.2"/><path d="M50 8V50l36 21" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 50L14 71" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
     Mercedes-Benz
   </a>
-  <nav><a href="#models">Models</a><a href="#design">Design</a><a href="#heritage">Heritage</a><a href="#book">Ownership</a></nav>
+  <nav><a href="#models">Range</a><a href="#table">Compare</a><a href="#design">Design</a><a href="#heritage">Heritage</a></nav>
   <a href="#book" class="btn hdr">Book a viewing</a>
   <button class="menu" id="mb" aria-label="Menu"><span></span></button>
 </header>
 
 <div class="panel" id="pn">
   <button class="close" id="cl">Close</button>
-  <a href="#models">Models</a><a href="#design">Design</a><a href="#heritage">Heritage</a><a href="#book">Ownership</a>
+  <a href="#models">Range</a><a href="#table">Compare</a><a href="#design">Design</a><a href="#heritage">Heritage</a><a href="#book">Ownership</a>
 </div>
 
 <main id="top">
@@ -157,26 +170,51 @@ footer{border-top:1px solid var(--soft);padding:clamp(48px,7vw,80px) var(--pad) 
     </div>
   </div>
   <div class="specs">
+    <div><b>8</b><span>Models in range</span></div>
     <div><b>3.2s</b><span>0–100 km/h · AMG GT</span></div>
-    <div><b>585 kW</b><span>Peak output · EQS</span></div>
-    <div><b>700 km</b><span>Electric range · WLTP</span></div>
+    <div><b>700 km</b><span>Electric range · EQS</span></div>
     <div><b>1926</b><span>The star is born</span></div>
   </div>
 </section>
 
 <div class="ticker"><div class="track">
-  <span>S-Class</span><span>EQS</span><span>G-Class</span><span>AMG GT</span><span>Maybach</span><span>EQE</span><span>GLE</span>
-  <span>S-Class</span><span>EQS</span><span>G-Class</span><span>AMG GT</span><span>Maybach</span><span>EQE</span><span>GLE</span>
+  <span>C-Class</span><span>GLC</span><span>E-Class</span><span>GLE</span><span>S-Class</span><span>EQS</span><span>G-Class</span><span>AMG GT</span>
+  <span>C-Class</span><span>GLC</span><span>E-Class</span><span>GLE</span><span>S-Class</span><span>EQS</span><span>G-Class</span><span>AMG GT</span>
 </div></div>
 
 <section id="models"><div class="wrap">
-  <div class="head rv"><div><span class="tag">01 — The Range</span><h2>Four ways to arrive.</h2></div>
-  <p>Petrol, diesel, electric or hand-finished. The philosophy does not change with the powertrain, only the manner in which it is delivered.</p></div>
-  <div class="models rv">
-    <article class="card"><span class="num">01 / Saloon</span><h3>S-Class</h3><p>The reference point. Rear-seat calm, active suspension that reads the road ahead, silence measured in whispers.</p><dl><div><dt>Output</dt><dd>496 hp</dd></div><div><dt>0–100</dt><dd>4.4s</dd></div><div><dt>Engine</dt><dd>4.0 V8</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
-    <article class="card"><span class="num">02 / Electric</span><h3>EQS</h3><p>A shape dictated by air, not fashion. The quietest cabin in the range and a range that removes the question entirely.</p><dl><div><dt>Output</dt><dd>350 kW</dd></div><div><dt>0–100</dt><dd>5.6s</dd></div><div><dt>Range</dt><dd>700 km</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
-    <article class="card"><span class="num">03 / Off-road</span><h3>G-Class</h3><p>Unchanged in silhouette since 1979, because nothing about it was wrong. Three locking differentials and no apology.</p><dl><div><dt>Output</dt><dd>577 hp</dd></div><div><dt>0–100</dt><dd>4.5s</dd></div><div><dt>Engine</dt><dd>4.0 V8</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
-    <article class="card"><span class="num">04 / Performance</span><h3>AMG GT</h3><p>Built by the division that treats restraint as a starting suggestion. Hand-assembled, one engine at a time, signed by the person who built it.</p><dl><div><dt>Output</dt><dd>577 hp</dd></div><div><dt>0–100</dt><dd>3.2s</dd></div><div><dt>Engine</dt><dd>4.0 V8</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+  <div class="head rv"><div><span class="tag">01 — The Range</span><h2>Eight ways to arrive.</h2></div>
+  <p>From the C-Class to the AMG GT. Petrol, electric or hand-finished, the philosophy does not change with the powertrain, only the manner of delivery.</p></div>
+
+  <div class="cards rv">
+    <article class="card"><span class="num">01</span><h3>C 200</h3><div class="type">Saloon</div><p>The entry point, and no compromise. Rear-drive balance, a cabin that punches well above its price.</p><div class="price"><span>From</span> ₦48,000,000</div><dl><div><dt>Power</dt><dd>204 hp</dd></div><div><dt>0–100</dt><dd>7.3s</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">02</span><h3>GLC 300</h3><div class="type">SUV</div><p>The family car that behaves like a saloon. Air suspension, quiet at speed, sure-footed in rain.</p><div class="price"><span>From</span> ₦78,000,000</div><dl><div><dt>Power</dt><dd>258 hp</dd></div><div><dt>0–100</dt><dd>6.2s</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">03</span><h3>E 300</h3><div class="type">Executive saloon</div><p>The long-distance car. Superscreen cabin, mild hybrid, and the ride comfort the class is named for.</p><div class="price"><span>From</span> ₦95,000,000</div><dl><div><dt>Power</dt><dd>258 hp</dd></div><div><dt>0–100</dt><dd>6.5s</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">04</span><h3>GLE 450</h3><div class="type">SUV</div><p>Seven seats when you need them, six cylinders when you don't. The most quietly competent thing here.</p><div class="price"><span>From</span> ₦135,000,000</div><dl><div><dt>Power</dt><dd>381 hp</dd></div><div><dt>0–100</dt><dd>5.6s</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">05</span><h3>S 500</h3><div class="type">Flagship saloon</div><p>The reference point for the industry. Rear-seat calm, active suspension that reads the road ahead.</p><div class="price"><span>From</span> ₦210,000,000</div><dl><div><dt>Power</dt><dd>435 hp</dd></div><div><dt>0–100</dt><dd>4.9s</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">06</span><h3>EQS 450+</h3><div class="type">Electric saloon</div><p>A shape dictated by air. The quietest cabin in the range and a range that removes the question.</p><div class="price"><span>From</span> ₦195,000,000</div><dl><div><dt>Power</dt><dd>350 kW</dd></div><div><dt>Range</dt><dd>700 km</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">07</span><h3>G 63</h3><div class="type">Off-road</div><p>Unchanged in silhouette since 1979, because nothing about it was wrong. Three locking differentials.</p><div class="price"><span>From</span> ₦285,000,000</div><dl><div><dt>Power</dt><dd>577 hp</dd></div><div><dt>0–100</dt><dd>4.5s</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+    <article class="card"><span class="num">08</span><h3>AMG GT 63</h3><div class="type">Performance</div><p>Hand-assembled, one engine at a time, signed by the person who built it.</p><div class="price"><span>From</span> ₦320,000,000</div><dl><div><dt>Power</dt><dd>577 hp</dd></div><div><dt>0–100</dt><dd>3.2s</dd></div></dl><span class="go"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6h9M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span></article>
+  </div>
+  <p class="pricenote rv">Prices are indicative, in naira, and exclude registration, insurance and delivery. Final pricing is confirmed by your dealer at the point of order and moves with exchange rates and specification.</p>
+</div></section>
+
+<section id="table" style="border-top:1px solid var(--soft)"><div class="wrap" style="padding-top:clamp(56px,9vh,110px)">
+  <div class="head rv"><div><span class="tag">02 — Compare</span><h2>The range, side by side.</h2></div><p>Every model, every number. If a specification decides it for you, it should be on one page.</p></div>
+  <div class="tablewrap rv">
+    <table>
+      <thead><tr><th>Model</th><th>Body</th><th>Powertrain</th><th>Power</th><th>0–100</th><th>From</th></tr></thead>
+      <tbody>
+        <tr><td><b>C 200</b></td><td>Saloon</td><td>1.5 mild hybrid</td><td>204 hp</td><td>7.3s</td><td>₦48,000,000</td></tr>
+        <tr><td><b>GLC 300</b></td><td>SUV</td><td>2.0 turbo</td><td>258 hp</td><td>6.2s</td><td>₦78,000,000</td></tr>
+        <tr><td><b>E 300</b></td><td>Executive saloon</td><td>2.0 mild hybrid</td><td>258 hp</td><td>6.5s</td><td>₦95,000,000</td></tr>
+        <tr><td><b>GLE 450</b></td><td>SUV</td><td>3.0 inline six</td><td>381 hp</td><td>5.6s</td><td>₦135,000,000</td></tr>
+        <tr><td><b>S 500</b></td><td>Flagship saloon</td><td>3.0 inline six</td><td>435 hp</td><td>4.9s</td><td>₦210,000,000</td></tr>
+        <tr><td><b>EQS 450+</b></td><td>Electric saloon</td><td>Electric · 108 kWh</td><td>350 kW</td><td>5.6s</td><td>₦195,000,000</td></tr>
+        <tr><td><b>G 63</b></td><td>Off-road</td><td>4.0 V8 biturbo</td><td>577 hp</td><td>4.5s</td><td>₦285,000,000</td></tr>
+        <tr><td><b>AMG GT 63</b></td><td>Performance</td><td>4.0 V8 biturbo</td><td>577 hp</td><td>3.2s</td><td>₦320,000,000</td></tr>
+      </tbody>
+    </table>
   </div>
 </div></section>
 
@@ -192,23 +230,23 @@ footer{border-top:1px solid var(--soft);padding:clamp(48px,7vw,80px) var(--pad) 
 <section class="band"><div class="wrap rv">
   <div class="cell"><b>1,040 km</b><span>Vision EQXX · one charge</span><p>An efficiency record set on a public road, not a rolling road. Range is an engineering problem, not a battery-size one.</p></div>
   <div class="cell"><b>40 min</b><span>10–80% · DC fast charge</span><p>Coffee, not a wait. Charging planned around a stop you were going to make anyway.</p></div>
-  <div class="cell"><b>9</b><span>Electric models</span><p>From the EQA to the EQS SUV, plus the electric G. Every body style, one architecture.</p></div>
+  <div class="cell"><b>7 yr</b><span>Service record</span><p>Printed, stamped and honoured at any authorised workshop. Provenance is part of the product.</p></div>
 </div></section>
 
 <section id="heritage"><div class="wrap">
-  <div class="head rv"><div><span class="tag">02 — Heritage</span><h2>The long patience.</h2></div><p>Most of what makes a Mercedes is older than the person driving it.</p></div>
+  <div class="head rv"><div><span class="tag">03 — Heritage</span><h2>The long patience.</h2></div><p>Most of what makes a Mercedes is older than the person driving it.</p></div>
   <div class="timeline rv">
-    <div class="row"><span class="yr">1886</span><h4>The first automobile</h4><p>Carl Benz patents the Motorwagen. The horse is, quietly, on notice.</p></div>
-    <div class="row"><span class="yr">1926</span><h4>Daimler and Benz merge</h4><p>Two rival engineers, one company, and the three-pointed star as its signature: land, sea and air.</p></div>
-    <div class="row"><span class="yr">1954</span><h4>The 300 SL</h4><p>Gullwing doors, born of a racing chassis too stiff for anything conventional. Still the most imitated shape in the industry.</p></div>
-    <div class="row"><span class="yr">2019</span><h4>The turn to electric</h4><p>Not a compliance car. A ground-up electric architecture, and the beginning of the quietest chapter.</p></div>
-    <div class="row"><span class="yr">2026</span><h4>A hundred years of the star</h4><p>The same promise, delivered in a different century's technology.</p></div>
+    <div class="rowx"><span class="yr">1886</span><h4>The first automobile</h4><p>Carl Benz patents the Motorwagen. The horse is, quietly, on notice.</p></div>
+    <div class="rowx"><span class="yr">1926</span><h4>Daimler and Benz merge</h4><p>Two rival engineers, one company, and the three-pointed star as its signature: land, sea and air.</p></div>
+    <div class="rowx"><span class="yr">1954</span><h4>The 300 SL</h4><p>Gullwing doors, born of a racing chassis too stiff for anything conventional. Still the most imitated shape in the industry.</p></div>
+    <div class="rowx"><span class="yr">2019</span><h4>The turn to electric</h4><p>Not a compliance car. A ground-up electric architecture, and the beginning of the quietest chapter.</p></div>
+    <div class="rowx"><span class="yr">2026</span><h4>A hundred years of the star</h4><p>The same promise, delivered in a different century's technology.</p></div>
   </div>
 </div></section>
 
 <section class="cta" id="book"><div class="cta-bg"></div><div class="wrap">
   <div class="rv">
-    <span class="tag">03 — Ownership</span>
+    <span class="tag">04 — Ownership</span>
     <h2 style="margin-bottom:22px">Sit in it before you decide.</h2>
     <p style="color:var(--dim);max-width:40ch;line-height:1.7">A private appointment with a product specialist, at a time that suits you. No queue, no pressure, as long as you need.</p>
     <div style="display:flex;gap:36px;margin-top:38px;flex-wrap:wrap">
@@ -220,7 +258,7 @@ footer{border-top:1px solid var(--soft);padding:clamp(48px,7vw,80px) var(--pad) 
   <form id="f" class="rv" novalidate>
     <div class="field"><label for="n">Full name</label><input id="n" type="text" placeholder="Your name" required></div>
     <div class="field"><label for="e">Email</label><input id="e" type="email" placeholder="you@example.com" required></div>
-    <div class="field"><label for="m">Model of interest</label><select id="m"><option>S-Class</option><option>EQS</option><option>G-Class</option><option>AMG GT</option><option>Not sure yet</option></select></div>
+    <div class="field"><label for="m">Model of interest</label><select id="m"><option>C 200</option><option>GLC 300</option><option>E 300</option><option>GLE 450</option><option>S 500</option><option>EQS 450+</option><option>G 63</option><option>AMG GT 63</option><option>Not sure yet</option></select></div>
     <div class="field"><label for="x">Anything we should know</label><textarea id="x" rows="3" placeholder="Preferred day, location, questions"></textarea></div>
     <button type="submit" class="btn solid" style="justify-content:center;padding:16px 22px">Request an appointment</button>
     <p class="note">By submitting you agree to be contacted about your enquiry. We do not sell personal data.</p>
@@ -235,7 +273,7 @@ footer{border-top:1px solid var(--soft);padding:clamp(48px,7vw,80px) var(--pad) 
       <div class="fb"><svg class="star" viewBox="0 0 100 100" fill="none" style="width:28px;height:28px"><circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2.2"/><path d="M50 8V50l36 21" stroke="currentColor" stroke-width="2.2"/><path d="M50 50L14 71" stroke="currentColor" stroke-width="2.2"/></svg>Mercedes-Benz</div>
       <p>The best or nothing. A design concept study of the marque, its range, and the century of engineering behind it.</p>
     </div>
-    <div class="fcol"><h5>Range</h5><a href="#models">S-Class</a><a href="#models">EQS</a><a href="#models">G-Class</a><a href="#models">AMG GT</a></div>
+    <div class="fcol"><h5>Range</h5><a href="#models">C 200</a><a href="#models">E 300</a><a href="#models">S 500</a><a href="#models">EQS 450+</a><a href="#models">G 63</a></div>
     <div class="fcol"><h5>Company</h5><a href="#heritage">Heritage</a><a href="#design">Design</a><a href="#book">Ownership</a></div>
     <div class="fcol"><h5>Contact</h5><a href="#book">Book a viewing</a><a href="#book">Find a showroom</a><a href="#book">Support</a></div>
   </div>
@@ -249,7 +287,7 @@ footer{border-top:1px solid var(--soft);padding:clamp(48px,7vw,80px) var(--pad) 
 var hd=document.getElementById('hd'),pg=document.getElementById('pg');
 function onS(){var y=scrollY||0;hd.classList.toggle('solid',y>40);var h=document.documentElement.scrollHeight-innerHeight;pg.style.width=(h>0?y/h*100:0)+'%'}
 addEventListener('scroll',onS,{passive:true});onS();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var pn=document.getElementById('pn'),mb=document.getElementById('mb'),cl=document.getElementById('cl');
 function setM(o){pn.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''}
